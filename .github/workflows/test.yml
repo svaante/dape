@@ -9,7 +9,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    env:
+      # Network symbol lookups slow lldb-dap enough to time out tests
+      DEBUGINFOD_URLS: ""
     strategy:
       matrix:
         version:
